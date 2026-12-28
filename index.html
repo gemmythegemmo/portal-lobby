@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the lobby</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root { --pick: #ff9a3c; --ink: #13232c; --mute: #4d616b; --wall: #dfe6e8; --panel: #f6f8f8; --line: #b9c5ca; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 1rem/1.5 Archivo, "Segoe UI", sans-serif; color: var(--ink); background: var(--panel); min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(340px, 1fr); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* The room takes on the color you pick */
+.room { position: relative; overflow: hidden; display: grid; place-items: end center; min-height: 100vh; background: color-mix(in srgb, var(--pick) 30%, var(--wall)); transition: background .25s; }
+.room svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.floor { fill: color-mix(in srgb, var(--pick) 46%, #a9b6bb); transition: fill .25s; }
+.seam { stroke: color-mix(in srgb, var(--pick) 40%, #97a6ac); stroke-width: 2; fill: none; }
+.who { position: relative; display: grid; justify-items: center; gap: 1rem; padding-bottom: 9vh; width: 100%; }
+.tag { background: var(--ink); color: #fff; padding: .35rem 1rem .4rem; font-weight: 700; font-stretch: 112%; font-size: clamp(1.3rem, 2.6vw, 2.1rem); line-height: 1.2; max-width: 90%; overflow-wrap: anywhere; }
+.who .body { position: static; width: auto; height: min(54vh, 480px); }
+.fill { fill: var(--pick); transition: fill .25s; }
+.shade { fill: #000; opacity: .16; }
+
+main { padding: clamp(1.5rem, 4vw, 3.5rem); display: flex; flex-direction: column; justify-content: center; gap: 2rem; max-width: 36rem; }
+h1 { font-weight: 800; font-stretch: 118%; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: -.02em; }
+h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: .6rem; }
+.status { margin-top: .6rem; color: var(--mute); }
+.account { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.text { background: none; border: 0; padding: .3rem 0; text-decoration: underline; text-underline-offset: 3px; }
+.login { background: #4752c4; color: #fff; border: 0; padding: .7rem 1.1rem; font-weight: 600; text-decoration: none; }
+.skins { display: flex; flex-wrap: wrap; gap: .5rem; }
+.skins button { background: #fff; border: 1px solid var(--line); padding: .55rem .9rem; min-height: 44px; }
+.skins [aria-checked=true] { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+.colors { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.colors button { width: 44px; height: 44px; border: 1px solid rgb(0 0 0 / .3); }
+.colors [aria-checked=true] { box-shadow: 0 0 0 3px var(--panel), 0 0 0 6px var(--ink); }
+.colors label { display: flex; align-items: center; gap: .5rem; margin-left: .5rem; }
+.colors input { width: 56px; height: 44px; padding: 2px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+.join { display: block; width: 100%; border: 0; background: var(--ink); color: #fff; padding: 1.1rem; font-weight: 800; font-stretch: 112%; font-size: 1.35rem; }
+.join:disabled { background: #d3dbde; color: var(--mute); cursor: not-allowed; }
+.note { margin-top: .75rem; color: var(--mute); min-height: 3em; }
+.guest { border-left: 4px solid var(--ink); padding-left: 1rem; }
+.guest code { font: 600 1.05rem Consolas, Menlo, monospace; display: inline-block; margin: .3rem .8rem .3rem 0; }
+[hidden] { display: none !important; }
+@media (max-width: 820px) {
+  body { grid-template-columns: 1fr; }
+  .room { min-height: 46vh; } .who { padding-bottom: 4vh; gap: .6rem; } .who .body { height: 27vh; }
+  main { justify-content: start; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<section class="room" aria-label="Preview">
+  <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="floor" d="M0 850 160 760H640L800 850V1000H0Z"/>
+    <path class="seam" d="M160 0V760H640V0M160 190H640M160 380H640M160 570H640M320 0V760M480 0V760M160 190 0 130M160 380 0 370M160 570 0 610M160 760 0 850M640 190 800 130M640 380 800 370M640 570 800 610M640 760 800 850M320 760 230 1000M480 760 570 1000"/>
+  </svg>
+  <div class="who">
+    <div class="tag">You</div>
+    <svg class="body" viewBox="0 0 200 440" aria-hidden="true">
+      <ellipse class="shade" cx="100" cy="428" rx="78" ry="11"/>
+      <g class="fill"><circle cx="100" cy="42" r="34"/><path d="M62 88H138Q160 88 164 112L178 226Q179 240 167 241T152 230L140 150V262L136 416Q135 426 124 426H114Q105 426 104 416L100 288 96 416Q95 426 86 426H76Q65 426 64 416L60 262V150L48 230Q45 242 33 241T22 226L36 112Q40 88 62 88Z"/></g>
+      <path class="shade" d="M100 8A34 34 0 0 1 100 76ZM100 88H138Q160 88 164 112L178 226Q179 240 167 241T152 230L140 150V262L136 416Q135 426 124 426H114Q105 426 104 416L100 288Z"/>
+    </svg>
+  </div>
+</section>
+<main>
+  <header><h1>Pick a look, then join</h1><p class="status" id="status" role="status"></p></header>
+  <section><h2 id="sk">Skin</h2><div class="skins" id="skins" role="radiogroup" aria-labelledby="sk"></div></section>
+  <section><h2 id="co">Color</h2><div class="colors" id="colors" role="radiogroup" aria-labelledby="co"><label>Any color <input type="color" id="custom"></label></div></section>
+  <section class="guest">
+    <p>Once you are in the game, open the chat and paste this to get your look:</p><code id="cmd"></code><button class="text" id="copy">Copy</button>
+  </section>
+  <section><button class="join" id="join" disabled>Join</button><p class="note" id="note" role="status">You need Portal 2 on Steam.</p></section>
+</main>
+<script>
+// The part of the link after # holds the game's address and password. Browsers never send that part to the website.
+const $ = (id) => document.getElementById(id);
+const SKINS = [{"id": "default", "label": "Whatever I spawn as"}, {"id": "atlas", "label": "Atlas"}, {"id": "pbody", "label": "P-body"}, {"id": "chell", "label": "Chell"}, {"id": "turret", "label": "Skeleton turret"}];
+const COLORS = { Orange: 'ff9a3c', Red: 'ff6464', Pink: 'ffb4ff', Purple: 'b787df', Blue: '788cff', Aqua: '00d8e8', Green: '7be07b', Yellow: 'ffe45c', White: 'ffffff' };
+let skin = 'default', color = 'ff9a3c', game = null;
+try { const s = JSON.parse(localStorage.getItem('look')); if (SKINS.some((x) => x.id === s.skin) && /^[0-9a-f]{6}$/.test(s.color)) ({ skin, color } = s); } catch {}
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+function radios(box, items, current, pick) {
+  box.querySelectorAll('button').forEach((b) => b.remove());
+  const btns = items.map(([value, label, style]) => {
+    const b = el('button', { type: 'button', textContent: style ? '' : label, onclick: () => pick(value) });
+    b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', value === current); b.setAttribute('aria-label', label);
+    if (style) { b.style.background = style; b.title = label; }
+    return b;
+  });
+  const at = Math.max(0, items.findIndex(([v]) => v === current));
+  btns.forEach((b, i) => { b.tabIndex = i === at ? 0 : -1; b.onkeydown = (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!step) return;
+    e.preventDefault(); const n = (i + step + items.length) % items.length; pick(items[n][0]); box.querySelectorAll('button')[n].focus(); }; });
+  box.prepend(...btns);
+}
+function draw() {
+  document.documentElement.style.setProperty('--pick', '#' + color);
+  radios($('skins'), SKINS.map((s) => [s.id, s.label]), skin, (v) => { skin = v; draw(); });
+  radios($('colors'), Object.entries(COLORS).map(([n, c]) => [c, n, '#' + c]), color, (v) => { color = v; draw(); });
+  $('custom').value = '#' + color;
+  $('cmd').textContent = `!skin ${skin} ${color}`;
+  try { localStorage.setItem('look', JSON.stringify({ skin, color })); } catch {}
+}
+function readLink() {
+  const m = location.hash.match(/^#([a-z0-9.-]{1,253}:\d{1,5})\/([a-z0-9]{8,32})$/i);
+  game = m && `steam://run/620//+password ${m[2]} +connect ${m[1]}`;
+  $('join').disabled = !game;
+  $('status').textContent = game ? 'The host sent you this link for the game they have open now.' : 'This link is missing the game part. Ask the host for the full link.';
+}
+const copy = async () => { try { await navigator.clipboard.writeText($('cmd').textContent); return true; } catch { return false; } };
+$('copy').onclick = async () => { $('copy').textContent = await copy() ? 'Copied' : 'Select the text and copy it'; setTimeout(() => $('copy').textContent = 'Copy', 2000); };
+$('custom').oninput = (e) => { color = e.target.value.slice(1); draw(); };
+$('join').onclick = async () => {
+  const copied = await copy();
+  $('note').textContent = `Opening Portal 2. Choose Open if Chrome asks. ${copied ? 'Your skin command is copied, so paste it in the game chat.' : ''} If the game refuses the password, ask the host for a new link.`;
+  location.href = game;
+};
+window.onhashchange = readLink;
+draw(); readLink();
+</script>
+</body>
+</html>
